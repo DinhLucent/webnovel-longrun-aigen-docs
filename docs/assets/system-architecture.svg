@@ -1,0 +1,273 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="980" viewBox="0 0 1600 980" role="img" aria-labelledby="title desc">
+  <title id="title">Webnovel Longrun AIGen System Architecture</title>
+  <desc id="desc">A layered architecture diagram for the Webnovel Longrun AIGen writing system.</desc>
+  <defs>
+    <style>
+      .page { fill: #f6f8fc; }
+      .title { font: 700 34px Arial, Helvetica, sans-serif; fill: #111827; }
+      .subtitle { font: 400 15px Arial, Helvetica, sans-serif; fill: #5f6b7a; }
+      .band-title { font: 700 18px Arial, Helvetica, sans-serif; fill: #1f2937; }
+      .band-note { font: 400 12px Arial, Helvetica, sans-serif; fill: #667085; }
+      .label { font: 700 13px Arial, Helvetica, sans-serif; fill: #1f2937; }
+      .small { font: 400 11px Arial, Helvetica, sans-serif; fill: #536173; }
+      .tiny { font: 400 10px Arial, Helvetica, sans-serif; fill: #667085; }
+      .mono { font: 600 11px Consolas, Monaco, monospace; fill: #344054; }
+      .card { fill: #ffffff; stroke: #cfd8e6; stroke-width: 1.2; }
+      .entry { fill: #eff6ff; stroke: #93b8f4; }
+      .agent { fill: #f5f0ff; stroke: #b99be8; }
+      .truth { fill: #ecfdf5; stroke: #86d39f; }
+      .read { fill: #fff8db; stroke: #e8c75a; }
+      .surface { fill: #eefdfd; stroke: #83caca; }
+      .runtime { fill: #fff1f2; stroke: #f0a8b4; }
+      .side { fill: #ffffff; stroke: #d4dce8; }
+      .arrow { stroke: #2f80ed; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+      .dash { stroke: #8b5cf6; stroke-width: 2.2; stroke-dasharray: 7 7; fill: none; marker-end: url(#violetArrow); }
+      .recall { stroke: #d28a00; stroke-width: 2.2; stroke-dasharray: 4 6; fill: none; marker-end: url(#goldArrow); }
+    </style>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#2f80ed"/>
+    </marker>
+    <marker id="violetArrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#8b5cf6"/>
+    </marker>
+    <marker id="goldArrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#d28a00"/>
+    </marker>
+  </defs>
+
+  <rect class="page" width="1600" height="980"/>
+  <text x="800" y="52" text-anchor="middle" class="title">Webnovel Longrun AIGen Architecture</text>
+  <text x="800" y="78" text-anchor="middle" class="subtitle">Contract-first longform writing system with agents, RAG, memory, dashboard, and commit-based story state</text>
+
+  <!-- Main column bands -->
+  <rect x="34" y="112" width="1220" height="118" rx="10" class="entry"/>
+  <text x="644" y="142" text-anchor="middle" class="band-title">Entry Gates and Writing Commands</text>
+  <text x="644" y="162" text-anchor="middle" class="band-note">Claude Code skills define the operator surface for planning, writing, review, query, learning, and dashboard use.</text>
+
+  <rect x="34" y="256" width="1220" height="162" rx="10" class="agent"/>
+  <text x="644" y="286" text-anchor="middle" class="band-title">Multi-Agent Writing Control Plane</text>
+  <text x="644" y="306" text-anchor="middle" class="band-note">Agents convert intent into bounded context, quality checks, accepted events, and durable story updates.</text>
+
+  <rect x="34" y="444" width="1220" height="158" rx="10" class="truth"/>
+  <text x="644" y="474" text-anchor="middle" class="band-title">Story System: Source of Truth</text>
+  <text x="644" y="494" text-anchor="middle" class="band-note">Contracts and accepted chapter commits are the mainline. Legacy state is treated as a projection.</text>
+
+  <rect x="34" y="628" width="1220" height="146" rx="10" class="read"/>
+  <text x="644" y="658" text-anchor="middle" class="band-title">Read Models, RAG, and Long-Term Memory</text>
+  <text x="644" y="678" text-anchor="middle" class="band-note">Fast lookup surfaces for context retrieval, entity linking, summaries, memory, and dashboard projection.</text>
+
+  <rect x="34" y="800" width="1220" height="116" rx="10" class="surface"/>
+  <text x="644" y="830" text-anchor="middle" class="band-title">Operator Surfaces and Runtime Evidence</text>
+  <text x="644" y="850" text-anchor="middle" class="band-note">CLI, dashboard, reports, backups, archives, and health checks make the writing process inspectable.</text>
+
+  <!-- Left stage rail -->
+  <rect x="52" y="138" width="70" height="62" rx="8" fill="#dbeafe" stroke="#8cb5f0"/>
+  <text x="87" y="164" text-anchor="middle" class="label">1</text>
+  <text x="87" y="184" text-anchor="middle" class="small">Entry</text>
+  <line x1="87" y1="202" x2="87" y2="252" class="dash"/>
+
+  <rect x="52" y="300" width="70" height="62" rx="8" fill="#eadcff" stroke="#b99be8"/>
+  <text x="87" y="326" text-anchor="middle" class="label">2</text>
+  <text x="87" y="346" text-anchor="middle" class="small">Agents</text>
+  <line x1="87" y1="364" x2="87" y2="440" class="dash"/>
+
+  <rect x="52" y="488" width="70" height="62" rx="8" fill="#dcfce7" stroke="#86d39f"/>
+  <text x="87" y="514" text-anchor="middle" class="label">3</text>
+  <text x="87" y="534" text-anchor="middle" class="small">Truth</text>
+  <line x1="87" y1="552" x2="87" y2="624" class="dash"/>
+
+  <rect x="52" y="672" width="70" height="62" rx="8" fill="#fff1b8" stroke="#e8c75a"/>
+  <text x="87" y="698" text-anchor="middle" class="label">4</text>
+  <text x="87" y="718" text-anchor="middle" class="small">Read</text>
+  <line x1="87" y1="736" x2="87" y2="796" class="dash"/>
+
+  <rect x="52" y="834" width="70" height="62" rx="8" fill="#dff8f8" stroke="#83caca"/>
+  <text x="87" y="860" text-anchor="middle" class="label">5</text>
+  <text x="87" y="880" text-anchor="middle" class="small">Surface</text>
+
+  <!-- Entry cards -->
+  <g transform="translate(160 170)">
+    <rect width="120" height="48" rx="6" class="card"/>
+    <text x="60" y="20" text-anchor="middle" class="label">/webnovel-init</text>
+    <text x="60" y="36" text-anchor="middle" class="tiny">project seed</text>
+  </g>
+  <g transform="translate(305 170)">
+    <rect width="120" height="48" rx="6" class="card"/>
+    <text x="60" y="20" text-anchor="middle" class="label">/plan</text>
+    <text x="60" y="36" text-anchor="middle" class="tiny">volume outline</text>
+  </g>
+  <g transform="translate(450 170)">
+    <rect width="120" height="48" rx="6" class="card"/>
+    <text x="60" y="20" text-anchor="middle" class="label">/write</text>
+    <text x="60" y="36" text-anchor="middle" class="tiny">chapter loop</text>
+  </g>
+  <g transform="translate(595 170)">
+    <rect width="120" height="48" rx="6" class="card"/>
+    <text x="60" y="20" text-anchor="middle" class="label">/review</text>
+    <text x="60" y="36" text-anchor="middle" class="tiny">quality gates</text>
+  </g>
+  <g transform="translate(740 170)">
+    <rect width="120" height="48" rx="6" class="card"/>
+    <text x="60" y="20" text-anchor="middle" class="label">/query</text>
+    <text x="60" y="36" text-anchor="middle" class="tiny">story lookup</text>
+  </g>
+  <g transform="translate(885 170)">
+    <rect width="120" height="48" rx="6" class="card"/>
+    <text x="60" y="20" text-anchor="middle" class="label">/learn</text>
+    <text x="60" y="36" text-anchor="middle" class="tiny">memory update</text>
+  </g>
+  <g transform="translate(1030 170)">
+    <rect width="140" height="48" rx="6" class="card"/>
+    <text x="70" y="20" text-anchor="middle" class="label">/dashboard</text>
+    <text x="70" y="36" text-anchor="middle" class="tiny">read-only view</text>
+  </g>
+
+  <!-- Agent cards -->
+  <g transform="translate(160 330)">
+    <rect width="280" height="62" rx="7" class="card"/>
+    <text x="140" y="22" text-anchor="middle" class="label">Context Agent</text>
+    <text x="140" y="40" text-anchor="middle" class="small">contract, outline, RAG, memory</text>
+  </g>
+  <g transform="translate(490 330)">
+    <rect width="280" height="62" rx="7" class="card"/>
+    <text x="140" y="22" text-anchor="middle" class="label">Reviewer</text>
+    <text x="140" y="40" text-anchor="middle" class="small">pacing, consistency, OOC, hook</text>
+  </g>
+  <g transform="translate(820 330)">
+    <rect width="280" height="62" rx="7" class="card"/>
+    <text x="140" y="22" text-anchor="middle" class="label">Data Agent</text>
+    <text x="140" y="40" text-anchor="middle" class="small">events, entities, summary, deltas</text>
+  </g>
+  <path d="M440 361 L485 361" class="arrow"/>
+  <path d="M770 361 L815 361" class="arrow"/>
+
+  <!-- Story system cards -->
+  <g transform="translate(160 520)">
+    <rect width="156" height="58" rx="7" class="card"/>
+    <text x="78" y="22" text-anchor="middle" class="label">MASTER</text>
+    <text x="78" y="39" text-anchor="middle" class="mono">MASTER_SETTING</text>
+  </g>
+  <g transform="translate(338 520)">
+    <rect width="156" height="58" rx="7" class="card"/>
+    <text x="78" y="22" text-anchor="middle" class="label">Volumes</text>
+    <text x="78" y="39" text-anchor="middle" class="mono">volumes/*.json</text>
+  </g>
+  <g transform="translate(516 520)">
+    <rect width="156" height="58" rx="7" class="card"/>
+    <text x="78" y="22" text-anchor="middle" class="label">Chapters</text>
+    <text x="78" y="39" text-anchor="middle" class="mono">chapters/*.json</text>
+  </g>
+  <g transform="translate(694 520)">
+    <rect width="156" height="58" rx="7" class="card"/>
+    <text x="78" y="22" text-anchor="middle" class="label">Reviews</text>
+    <text x="78" y="39" text-anchor="middle" class="mono">reviews/*.json</text>
+  </g>
+  <g transform="translate(872 520)">
+    <rect width="156" height="58" rx="7" class="card"/>
+    <text x="78" y="22" text-anchor="middle" class="label">Commits</text>
+    <text x="78" y="39" text-anchor="middle" class="mono">chapter commits</text>
+  </g>
+  <g transform="translate(1050 520)">
+    <rect width="156" height="58" rx="7" class="card"/>
+    <text x="78" y="22" text-anchor="middle" class="label">Events</text>
+    <text x="78" y="39" text-anchor="middle" class="mono">audit chain</text>
+  </g>
+
+  <!-- Read model cards -->
+  <g transform="translate(160 704)">
+    <rect width="180" height="50" rx="7" class="card"/>
+    <text x="90" y="20" text-anchor="middle" class="label">State</text>
+    <text x="90" y="36" text-anchor="middle" class="mono">state.json</text>
+  </g>
+  <g transform="translate(370 704)">
+    <rect width="180" height="50" rx="7" class="card"/>
+    <text x="90" y="20" text-anchor="middle" class="label">Index</text>
+    <text x="90" y="36" text-anchor="middle" class="mono">index.db</text>
+  </g>
+  <g transform="translate(580 704)">
+    <rect width="180" height="50" rx="7" class="card"/>
+    <text x="90" y="20" text-anchor="middle" class="label">Summaries</text>
+    <text x="90" y="36" text-anchor="middle" class="mono">summaries/</text>
+  </g>
+  <g transform="translate(790 704)">
+    <rect width="180" height="50" rx="7" class="card"/>
+    <text x="90" y="20" text-anchor="middle" class="label">Memory</text>
+    <text x="90" y="36" text-anchor="middle" class="mono">scratchpad</text>
+  </g>
+  <g transform="translate(1000 704)">
+    <rect width="180" height="50" rx="7" class="card"/>
+    <text x="90" y="20" text-anchor="middle" class="label">RAG</text>
+    <text x="90" y="36" text-anchor="middle" class="mono">vector + BM25</text>
+  </g>
+
+  <!-- Surface cards -->
+  <g transform="translate(160 868)">
+    <rect width="180" height="36" rx="7" class="card"/>
+    <text x="90" y="23" text-anchor="middle" class="label">CLI preflight</text>
+  </g>
+  <g transform="translate(370 868)">
+    <rect width="180" height="36" rx="7" class="card"/>
+    <text x="90" y="23" text-anchor="middle" class="label">Dashboard</text>
+  </g>
+  <g transform="translate(580 868)">
+    <rect width="180" height="36" rx="7" class="card"/>
+    <text x="90" y="23" text-anchor="middle" class="label">Review reports</text>
+  </g>
+  <g transform="translate(790 868)">
+    <rect width="180" height="36" rx="7" class="card"/>
+    <text x="90" y="23" text-anchor="middle" class="label">Backups</text>
+  </g>
+  <g transform="translate(1000 868)">
+    <rect width="180" height="36" rx="7" class="card"/>
+    <text x="90" y="23" text-anchor="middle" class="label">Archives</text>
+  </g>
+
+  <!-- Vertical data flow arrows -->
+  <path d="M644 230 L644 255" class="arrow"/>
+  <path d="M644 418 L644 443" class="arrow"/>
+  <path d="M644 602 L644 627" class="arrow"/>
+  <path d="M644 774 L644 799" class="arrow"/>
+  <path d="M1055 704 C1110 666 1120 610 1080 578" class="recall"/>
+
+  <!-- Side panel -->
+  <rect x="1285" y="112" width="280" height="804" rx="10" class="side"/>
+  <text x="1425" y="146" text-anchor="middle" class="band-title">Runtime Priorities</text>
+  <line x1="1310" y1="166" x2="1540" y2="166" stroke="#e5eaf2"/>
+  <text x="1325" y="196" class="small">1. Story contracts</text>
+  <text x="1325" y="224" class="small">2. Accepted chapter commits</text>
+  <text x="1325" y="252" class="small">3. .webnovel read models</text>
+  <text x="1325" y="280" class="small">4. Fallback references</text>
+
+  <text x="1425" y="330" text-anchor="middle" class="band-title">Writing Control Loop</text>
+  <line x1="1310" y1="350" x2="1540" y2="350" stroke="#e5eaf2"/>
+  <rect x="1325" y="378" width="200" height="30" rx="6" fill="#eff6ff" stroke="#b7cff7"/>
+  <text x="1425" y="398" text-anchor="middle" class="small">Intent and chapter target</text>
+  <path d="M1425 410 L1425 432" class="arrow"/>
+  <rect x="1325" y="438" width="200" height="30" rx="6" fill="#f5f0ff" stroke="#ceb8ee"/>
+  <text x="1425" y="458" text-anchor="middle" class="small">Brief, constraints, context</text>
+  <path d="M1425 470 L1425 492" class="arrow"/>
+  <rect x="1325" y="498" width="200" height="30" rx="6" fill="#ecfdf5" stroke="#a7ddb5"/>
+  <text x="1425" y="518" text-anchor="middle" class="small">Draft, review, polish</text>
+  <path d="M1425 530 L1425 552" class="arrow"/>
+  <rect x="1325" y="558" width="200" height="30" rx="6" fill="#fff8db" stroke="#e8d681"/>
+  <text x="1425" y="578" text-anchor="middle" class="small">Commit and project</text>
+  <path d="M1525 573 C1560 515 1560 425 1525 393" class="recall"/>
+
+  <text x="1425" y="648" text-anchor="middle" class="band-title">Core Rules</text>
+  <line x1="1310" y1="668" x2="1540" y2="668" stroke="#e5eaf2"/>
+  <text x="1325" y="696" class="small">- Outline is law</text>
+  <text x="1325" y="724" class="small">- Setting is physics</text>
+  <text x="1325" y="752" class="small">- New facts must be recorded</text>
+  <text x="1325" y="780" class="small">- Read models are projections</text>
+
+  <text x="1425" y="838" text-anchor="middle" class="band-title">Legend</text>
+  <line x1="1310" y1="858" x2="1540" y2="858" stroke="#e5eaf2"/>
+  <line x1="1325" y1="882" x2="1378" y2="882" class="arrow"/>
+  <text x="1395" y="886" class="small">workflow flow</text>
+  <line x1="1325" y1="910" x2="1378" y2="910" class="dash"/>
+  <text x="1395" y="914" class="small">stage handoff</text>
+  <line x1="1325" y1="938" x2="1378" y2="938" class="recall"/>
+  <text x="1395" y="942" class="small">knowledge recall</text>
+
+  <text x="800" y="956" text-anchor="middle" class="tiny">Contract-first story runtime - agents write, commits record, projections serve retrieval and dashboard views.</text>
+</svg>
